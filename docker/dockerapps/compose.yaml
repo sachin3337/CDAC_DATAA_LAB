@@ -1,0 +1,13 @@
+services
+  db:
+    build: db
+    image: food-app-db
+    container_name: food-database
+    environment:
+      MYSQL_ROOT_PASSWORD: sachin
+
+  api:
+    build: 
+
+  ui:
+

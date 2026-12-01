@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <script src="callbackImplementation.js"></script>
+</head>
+
+<body>
+    <input id="inputEmpid" type=" number" placeholder="enter empid">
+    <button onclick="getDetails()">Get Employee Details</button>
+
+    <script>
+    //    function getDetails(){
+    //     const empid = document.getElementById('inputEmpid').value
+    //     searchEmployee(empid,(data, error)=>{
+    //         if(data){
+    //             console.log(data);
+    //             serachDepartment(data.deptno, (data,error)=>{
+    //                 if(data) console.log(data)
+
+    //                 else console.log(error)
+    //             })
+    //         }else{
+    //             console.log(error);
+    //         }
+    //     })
+    // }
+
+
+
+
+    function getDetails1() {
+            const empid = document.getElementById('inputEmpid').value
+            serachEmployee(empid)
+                .then(data => {
+                    console.log(data)
+                    return serachDepartment(data.deptno)
+                })
+                .then(data => console.log(data))
+                .catch(error => console.log(error))
+        }
+
+        async function getDetails() {
+            const empid = document.getElementById('inputEmpid').value
+            try {
+                const emp = await serachEmployee(empid)
+                console.log(emp)
+                const dept = await serachDepartment(emp.deptno)
+                console.log(dept)
+            } catch (error) {
+                console.log(error)
+            }
+        } 
+    </script>
+</body>
+
+</html>

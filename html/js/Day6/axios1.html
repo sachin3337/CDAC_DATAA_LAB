@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link href="https://cdn.jsdelivr.net/npm/daisyui@5" rel="stylesheet" type="text/css" />
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    
+    <script src="https://cdn.jsdelivr.net/npm/axios@1.20.0/dist/axios.min.js"></script>
+</head>
+
+<body>
+    <div class="w-3/4 mx-auto">
+        <h1 class="text-2xl font-bold">Using fetch get the products</h1>
+        <button class="btn btn-primary mt-2" onclick="getProducts()">Get Products</button>
+        <table class="table table-zebra">
+            <thead>
+                 <tr>
+                    <th>img</th>
+                    <th>pid</th>
+                    <th>title</th>
+                    <th>description</th>
+                    <th>category</th>
+                    <th>price</th>
+                </tr>
+            </thead>
+            <tbody id="tbody">
+
+            </tbody>
+        </table>
+    </div>
+
+    <script>
+        function getProducts(){
+            const tbody = document.getElementById('tbody')
+            const response = axios.get('https://dummyjson.com/products')
+
+            response.then(result=>{
+                const products = result.data.products
+                for (let p of products) {
+                        const { id, title, description, category, price, thumbnail } = p
+                        const row = `
+                            <tr>
+                                <td>
+                                    <img src=${thumbnail} width="80px" height="30px" alt="">
+                                </td>
+                                <td>${id}</td>
+                                <td>${title}</td>
+                                <td>${description}</td>
+                                <td>${category}</td>
+                                <td>${price}</td>
+                            </tr>
+                        `
+                        tbody.innerHTML += row
+                    }
+            })
+
+            response.catch(error=>{
+                console.log(error)
+            })
+
+
+        }   
+    </script>
+
+</body>
+
+</html>

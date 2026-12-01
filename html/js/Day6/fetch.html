@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/daisyui@5" rel="stylesheet" type="text/css" />
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+</head>
+
+<body>
+    <div class="w-3/4 mx-auto">
+        <h1 class="text-2xl font-bold">Using fetch get the products</h1>
+        <button class="btn btn-primary mt-2" onclick="getProducts()">Get Products</button>
+        <table class="table table-zebra">
+            <thead>
+                <tr>
+                    <th>pid</th>
+                    <th>FirstName</th>
+                    <th>lastName</th>
+                    <th>age</th>
+                    <th>email</th>
+                    <th>eyeColor</th>
+                    <th>bloodGroup</th>
+                    <th>weight</th>
+                </tr>
+            </thead>
+            <tbody id="tbody">
+
+            </tbody>
+        </table>
+    </div>
+
+    <script>
+        function getProducts() {
+            const tbody = document.getElementById('tbody')
+            const promises = fetch('https://dummyjson.com/users')
+                .then((responce) => {
+                    console.log(responce)
+                    const result = responce.json()
+                        .then((result) => {
+                            const users = result.users
+                            for (let p of users) {
+                                const row = `
+                         <tr>
+                             <td>${p.id}</td>
+                             <td>${p.firstName}</td>
+                             <td>${p.lastName}</td>
+
+                             <td>${p.age}</td>
+                             <td>${p.email}</td>
+
+                             <td>${p.eyeColor}</td>
+                             <td>${p.bloodGroup}</td>
+
+                            <td>${p.weight}</td>
+                         </tr>
+                        `
+
+                        tbody.innerHTML +=row
+                            }
+                        })
+                        .catch((error) => console.log(error))
+                })
+                .catch((error) => console.log(error))
+
+
+
+            // console.log(promises)
+            // for(let p of promises){
+            //     console.log()
+            // }
+        }
+    </script>
+</body>
+
+</html>

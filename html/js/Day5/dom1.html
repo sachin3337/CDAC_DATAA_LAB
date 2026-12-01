@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        .bodyy {
+            padding: 100px;
+            border: 4px solid black;
+            margin-top: 30px;
+            margin-left: 300px;
+            border: 4px;
+        }
+
+        .btn {
+            border-radius: 10px;
+            background-color: aqua;
+            width: 200px;
+            height: 25px;
+        }
+
+        .btn1 {
+            border-radius: 10px;
+            background-color: rgb(238, 17, 153);
+            width: 200px;
+            height: 25px;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="bodyy">
+        <h1 class="heading">Welcome TO This Wold</h1>
+        <h2 class="heading">Welcome TO This Wold</h2>
+        <h3 class="heading">Welcome TO This Wold</h3>
+        <h4 class="heading">Welcome TO This Wold</h4>
+        <h5 class="heading">Welcome TO This Wold</h5>
+        <h6 class="heading">Welcome TO This Wold</h6>
+
+        <h1 class="heading">Welcome TO This Wold</h1>
+        <h2 class="heading">Welcome TO This Wold</h2>
+        <h3 class="heading">Welcome TO This Wold</h3>
+        <h4 class="heading">Welcome TO This Wold</h4>
+        <h5 class="heading">Welcome TO This Wold</h5>
+        <h6 class="heading">Welcome TO This Wold</h6>
+
+        <h1 class="heading">Welcome TO This Wold</h1>
+        <h2 class="heading">Welcome TO This Wold</h2>
+        <h3 class="heading">Welcome TO This Wold</h3>
+        <h4 class="heading">Welcome TO This Wold</h4>
+        <h5 class="heading">Welcome TO This Wold</h5>
+        <h6 class="heading">Welcome TO This Wold</h6>
+
+        <button class="btn" onclick="clickk()"> Color 1</button>
+        <button class="btn1" id="btn1" onclick="clickk1()">Color 2</button>
+    </div>
+    <script>
+        const idd = document.getElementById('btn1')
+        idd.style.backgroundColor = 'red'
+
+        function clickk() {
+           
+            const promtt = prompt("Enter Color")
+            const arr = promtt.split(" ");
+            
+            // if (promtt !== null && promtt !== "") {
+            //     console.log("The user chose: " + promtt);
+            //      const promt = [promtt];
+            //      const arr =promt.flatMap(e => e.split(" "))
+            //     //  console.log(promt)
+            //     //  for(let i =0; i<promt.length;i++){
+            //     //      console.log(i)
+            //     //  console.log(promt[i])
+            //     //  }
+                
+            // } else{
+            //      console.log('enter valid data')
+            // }
+            const cls = document.body.getElementsByClassName('heading')
+
+            for (let i = 0; i < cls.length; i++) {
+                if (i < 6) cls[i].style.color = arr[0] || 'red'
+                else if (i < 12) cls[i].style.color = arr[1] || 'blue'
+                else cls[i].style.color = arr[2] || 'purple'
+            }
+
+
+            // const h2 = document.body.getElementsByTagName('h2')
+            // let h22 = h2[0]
+            // h22 = h2[1]
+            // h22.style.color = 'green'
+            // h22 = h2[2]
+            // h22.style.color = 'green'
+        }
+
+
+        function clickk1() {
+            const cls = document.body.getElementsByClassName('heading')
+
+            for (let i = 0; i < cls.length; i++) {
+                if (i < 6) cls[i].style.color = 'purple'
+                else if (i < 12) cls[i].style.color = 'red'
+                else cls[i].style.color = 'blue'
+            }
+
+
+            const h2 = document.body.getElementsByTagName('h2')
+            let h22 = h2[0]
+            h22 = h2[1]
+            h22.style.color = 'green'
+            h22 = h2[2]
+            h22.style.color = 'green'
+
+
+        }
+    </script>
+</body>
+
+</html>

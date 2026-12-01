@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <div>
+        <h1>Call SomeOne</h1>
+        
+        <button onclick="changeHeading()">call shreyaa</button>
+        <button onclick="changeHeading1()">call sachin</button>
+
+        <p >Lorem ipsum dolor sit amet consectetur adipisicing elit. Harum dolorum soluta consequatur praesentium iure vero eos aspernatur nemo. Ex impedit pariatur fugit maiores, cum sequi earum! Consectetur pariatur labore expedita?</p>
+        <button onclick="chae()">click On me for colorfull pagraph</button>
+    </div>
+    <script>
+
+        function changeHeading(){
+            const h1 = document.body.firstElementChild.firstElementChild
+             h1.style.color = 'red'
+            h1.style.fontSize = '20px'
+            h1.style.backgroundColor = 'yellow'
+            h1.innerHTML = '<h1>Hello from shreyaa</h1>'
+        }
+        function changeHeading1(){
+            const h1 = document.body.firstElementChild.firstElementChild
+             h1.style.color = 'red'
+            h1.style.fontSize = '20px'
+            h1.style.backgroundColor = 'yellow'
+            h1.style.fontSize='50px'
+            // h1.style.color
+            h1.innerText = "Hello From Sachin Sir!"
+        }
+
+        function chae(){
+            const changes = document.body.firstElementChild.children[3]
+            changes.style.color = 'white'
+            changes.style.backgroundColor = 'black'
+            changes.style.fontSize='50px'
+            
+        }
+    </script>
+</body>
+</html>

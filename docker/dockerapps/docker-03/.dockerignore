@@ -1,0 +1,4 @@
+nodemodules/
+uploads/
+Dockerfile
+package-lock.json

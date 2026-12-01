@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    
+    <link href="https://cdn.jsdelivr.net/npm/daisyui@5" rel="stylesheet" type="text/css" />
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+</head>
+<body>
+    <div class="w-3/4 mx-auto mt-2">
+        <button onclick="getData()" class="btn btn-primary">Get Data</button>
+        <table class="table table-zebra">
+            <thead>
+                <tr>
+                    <th>id</th>
+                    <th>name</th>
+                    <th>price</th>
+                </tr>
+            </thead>
+            <tbody id="tbody">
+            </tbody>
+        </table>
+    </div>
+
+    <script>
+        function getData(){
+            const tbody = document.getElementById('tbody')
+            const xhr = new XMLHttpRequest()
+            console.log(`ready state on creating xhr object - ${xhr.readyState}`)
+
+
+            xhr.open("GET", "http://127.0.0.1:5500/data.json")
+
+            xhr.send()
+
+        }
+    </script>
+</body>
+</html>

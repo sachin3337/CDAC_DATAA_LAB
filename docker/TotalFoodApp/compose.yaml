@@ -1,0 +1,50 @@
+services:
+
+  # Database
+  food-db-database:
+    build: ./FoodServer/db
+    image: food-db-image
+    container_name: food-db
+
+    environment:
+      MYSQL_ROOT_PASSWORD: sachin
+
+    volumes:
+      - food-db-data:/var/lib/mysql
+
+
+  # Backend
+  food-api-backend:
+    build: ./FoodServer
+    image: food-be-image
+    container_name: food-be
+
+    environment:
+      PORT: 5000
+      DB_HOST: food-db
+      DB_USER: root
+      DB_PASSWORD: sachin
+      DB_NAME: foodordering_db
+
+    ports:
+      - "4000:5000"
+
+    depends_on:
+      - food-db-database
+
+
+  # Frontend
+  food-ui-frontend:
+    build: ./FoodWebApp
+    image: food-fe-image
+    container_name: food-frontend
+
+    ports:
+      - "8084:80"
+
+    depends_on:
+      - food-api-backend
+
+
+volumes:
+  food-db-data:
